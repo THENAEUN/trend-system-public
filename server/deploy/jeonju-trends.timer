@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily 07:00 Korea tourism trend update
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 Asia/Seoul
+Persistent=true
+AccuracySec=1min
+Unit=jeonju-trends.service
+
+[Install]
+WantedBy=timers.target

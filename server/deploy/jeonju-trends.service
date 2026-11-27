@@ -1,0 +1,11 @@
+[Unit]
+Description=Reevaluate five tourism trend industries
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@SERVER_DIR@
+ExecStart=:/usr/bin/env "@SERVER_DIR@/.venv/bin/python" -m trend_pipeline.run_daily
+TimeoutStartSec=30min
+UMask=0077
